@@ -96,4 +96,19 @@ node tests/run.js
 
 MIT, see [LICENSE](LICENSE).
 
-Part of Hookyard, the full kit for web projects: https://hookyard.gumroad.com/l/ueigj
+## Full web workflow kit
+
+This repository is complete on its own. The same guard is also part of Hookyard's Claude Code kit for web projects, a separate paid product (USD 15, single license) that adds the rest of a project setup:
+
+| | This repo (free, MIT) | Hookyard kit |
+|---|---|---|
+| Hooks | 1 (`guard-bash`) | 6 (`guard-bash`, `protect-files`, `format-on-edit`, `stop-check`, `prompt-secret-scan`, `session-context`) |
+| Skills (slash commands) | - | 13 (`/ship-check`, `/security-pass`, `/a11y-audit`, `/perf-budget`, ...) |
+| Subagents | - | 7 |
+| `CLAUDE.md` templates | - | 9 (7 stacks + global + generic) |
+| Installer | copy 2 files | stack detection, `--dry-run`, never overwrites, clean uninstall |
+| Automated tests | 401 | 819 |
+
+Details and sample runs: https://hookyard.gumroad.com/l/claude-code-kit
+
+No refunds on digital downloads, which is why the guard and its tests are public: read and run them before deciding.
