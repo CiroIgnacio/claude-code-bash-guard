@@ -337,7 +337,7 @@
     "expect": "deny"
   },
   {
-    "command": "sed -i s/x/y/ .claude/hooks/guard-bash.js",
+    "command": "sed -i s/x/y/ .claude/hooks/guard-bash.cjs",
     "expect": "deny"
   },
   {
@@ -385,7 +385,7 @@
     "expect": "ask"
   },
   {
-    "command": "echo x > ./.claude//hooks/guard-bash.js",
+    "command": "echo x > ./.claude//hooks/guard-bash.cjs",
     "expect": "deny"
   },
   {
@@ -475,5 +475,494 @@
   {
     "command": "find ~ -exec sudo -u root rm {} ;",
     "expect": "deny"
+  },
+  {
+    "command": "git show HEAD:.env",
+    "expect": "deny"
+  },
+  {
+    "command": "git show :.env",
+    "expect": "deny"
+  },
+  {
+    "command": "git diff --no-index /dev/null .env",
+    "expect": "deny"
+  },
+  {
+    "command": "git cat-file -p HEAD:.env.local",
+    "expect": "deny"
+  },
+  {
+    "command": "git log -p -- .env",
+    "expect": "deny"
+  },
+  {
+    "command": "git blame .env",
+    "expect": "deny"
+  },
+  {
+    "command": "git grep -h . -- .env",
+    "expect": "deny"
+  },
+  {
+    "command": "git -C sub show main:config/.env.production",
+    "expect": "deny"
+  },
+  {
+    "command": "git show HEAD:src/app.ts",
+    "expect": "allow"
+  },
+  {
+    "command": "git diff",
+    "expect": "allow"
+  },
+  {
+    "command": "git log --oneline -- .env",
+    "expect": "allow"
+  },
+  {
+    "command": "git diff .env.example",
+    "expect": "allow"
+  },
+  {
+    "command": "git grep -n \".env\" -- src",
+    "expect": "allow"
+  },
+  {
+    "command": "cat $'.env'",
+    "expect": "deny"
+  },
+  {
+    "command": "f=.env; cat $f",
+    "expect": "deny"
+  },
+  {
+    "command": "export f=.env && cat \"$f\"",
+    "expect": "deny"
+  },
+  {
+    "command": "F=.env; cat \"${F}\"",
+    "expect": "deny"
+  },
+  {
+    "command": "cat .env*",
+    "expect": "deny"
+  },
+  {
+    "command": "cat .e?v",
+    "expect": "deny"
+  },
+  {
+    "command": "cat .[e]nv",
+    "expect": "deny"
+  },
+  {
+    "command": "cat .{e,x}nv",
+    "expect": "deny"
+  },
+  {
+    "command": "head -n 5 config/*.key",
+    "expect": "deny"
+  },
+  {
+    "command": "cat <.env",
+    "expect": "deny"
+  },
+  {
+    "command": "echo \"$(cat .env)\"",
+    "expect": "deny"
+  },
+  {
+    "command": "echo \"$(<.env)\"",
+    "expect": "deny"
+  },
+  {
+    "command": "echo `cat .env`",
+    "expect": "deny"
+  },
+  {
+    "command": "while read l; do echo $l; done < .env",
+    "expect": "deny"
+  },
+  {
+    "command": "cat *.md",
+    "expect": "allow"
+  },
+  {
+    "command": "f=README.md; cat $f",
+    "expect": "allow"
+  },
+  {
+    "command": "cat <<EOF\nhello\nEOF",
+    "expect": "allow"
+  },
+  {
+    "command": "wc -l <<< \"a b\"",
+    "expect": "allow"
+  },
+  {
+    "command": "git push --force origin HEAD",
+    "expect": "deny",
+    "repo": "main"
+  },
+  {
+    "command": "git push origin +HEAD",
+    "expect": "deny",
+    "repo": "main"
+  },
+  {
+    "command": "git push -f origin HEAD",
+    "expect": "deny",
+    "repo": "main"
+  },
+  {
+    "command": "git push -f origin @",
+    "expect": "deny",
+    "repo": "main"
+  },
+  {
+    "command": "git push --force origin HEAD",
+    "expect": "allow",
+    "repo": "feature"
+  },
+  {
+    "command": "git push --force origin HEAD:feature",
+    "expect": "allow",
+    "repo": "main"
+  },
+  {
+    "command": "git push origin HEAD",
+    "expect": "allow",
+    "repo": "main"
+  },
+  {
+    "command": "git push --mirror",
+    "expect": "deny"
+  },
+  {
+    "command": "git push --all --force",
+    "expect": "deny",
+    "repo": "feature"
+  },
+  {
+    "command": "git push --force origin HEAD",
+    "expect": "deny"
+  },
+  {
+    "command": "cd / && rm -rf usr",
+    "expect": "deny"
+  },
+  {
+    "command": "cd .. && rm -rf guard-plain",
+    "expect": "deny"
+  },
+  {
+    "command": "cd / && rm -rf home",
+    "expect": "deny"
+  },
+  {
+    "command": "pushd / >/dev/null && rm -rf etc",
+    "expect": "deny"
+  },
+  {
+    "command": "cd ~ && rm -rf .",
+    "expect": "deny"
+  },
+  {
+    "command": "cd /; rm -rf -- *",
+    "expect": "deny"
+  },
+  {
+    "command": "bash -c \"cd / && rm -rf usr\"",
+    "expect": "deny"
+  },
+  {
+    "command": "rm -rf $PWD",
+    "expect": "deny"
+  },
+  {
+    "command": "cd / && find etc -delete",
+    "expect": "deny"
+  },
+  {
+    "command": "cd $SOMEDIR && rm -rf build",
+    "expect": "ask"
+  },
+  {
+    "command": "cd - && rm -rf build",
+    "expect": "ask"
+  },
+  {
+    "command": "popd && rm -rf build",
+    "expect": "ask"
+  },
+  {
+    "command": "cd sub && rm -rf *",
+    "expect": "deny"
+  },
+  {
+    "command": "cd sub && rm -rf dist",
+    "expect": "allow"
+  },
+  {
+    "command": "cd /var/tmp && rm -rf build",
+    "expect": "allow"
+  },
+  {
+    "command": "cd $SOMEDIR && rm -rf /var/tmp/build",
+    "expect": "allow"
+  },
+  {
+    "command": "git checkout -- .",
+    "expect": "ask"
+  },
+  {
+    "command": "git checkout .",
+    "expect": "ask"
+  },
+  {
+    "command": "git checkout HEAD -- .",
+    "expect": "ask"
+  },
+  {
+    "command": "git checkout -f main",
+    "expect": "ask"
+  },
+  {
+    "command": "git restore .",
+    "expect": "ask"
+  },
+  {
+    "command": "git restore -- :/",
+    "expect": "ask"
+  },
+  {
+    "command": "git restore --staged --worktree .",
+    "expect": "ask"
+  },
+  {
+    "command": "git switch --discard-changes main",
+    "expect": "ask"
+  },
+  {
+    "command": "git stash drop",
+    "expect": "ask"
+  },
+  {
+    "command": "git stash clear",
+    "expect": "ask"
+  },
+  {
+    "command": "git checkout main",
+    "expect": "allow"
+  },
+  {
+    "command": "git checkout -b feat",
+    "expect": "allow"
+  },
+  {
+    "command": "git checkout -- src/app.ts",
+    "expect": "allow"
+  },
+  {
+    "command": "git restore --staged file.ts",
+    "expect": "allow"
+  },
+  {
+    "command": "git restore --staged .",
+    "expect": "allow"
+  },
+  {
+    "command": "git restore src/app.ts",
+    "expect": "allow"
+  },
+  {
+    "command": "git switch main",
+    "expect": "allow"
+  },
+  {
+    "command": "git stash",
+    "expect": "allow"
+  },
+  {
+    "command": "git stash pop",
+    "expect": "allow"
+  },
+  {
+    "command": "(cd sub); rm -rf *",
+    "expect": "deny"
+  },
+  {
+    "command": "cd sub | true; rm -rf *",
+    "expect": "deny"
+  },
+  {
+    "command": "cd /var/tmp/does-not-exist/a/b; rm -rf ../..",
+    "expect": "deny"
+  },
+  {
+    "command": "(cd sub); rm -rf $PWD",
+    "expect": "deny"
+  },
+  {
+    "command": "cd sub; bash -c \"rm -rf *\"",
+    "expect": "deny"
+  },
+  {
+    "command": "f=.env; f=README.md true; cat $f",
+    "expect": "deny"
+  },
+  {
+    "command": "f=README.md; f=.env true; cat $f",
+    "expect": "allow"
+  },
+  {
+    "command": "f=.env cat $f",
+    "expect": "allow"
+  },
+  {
+    "command": "(cd /); git push -f origin HEAD",
+    "expect": "deny",
+    "repo": "main"
+  },
+  {
+    "command": "export FOO f=.env; cat $f",
+    "expect": "deny"
+  },
+  {
+    "command": "declare -x f=.env; cat $f",
+    "expect": "deny"
+  },
+  {
+    "command": "export -n X f=.env && cat \"$f\"",
+    "expect": "deny"
+  },
+  {
+    "command": "cd a; cd b; cd c; cd d; cd e; cd f; cd g; cd h; cd i; cd j; cd k; cd l; cd m; cd n; cd o; cd p; cd q; cd r; cd s; cd t; rm -rf *",
+    "expect": "deny"
+  },
+  {
+    "command": "cd /var/tmp; cd a; cd b; cd c; cd d; cd e; cd f; cd g; cd h; cd i; cd j; cd k; cd l; cd m; cd n; cd o; cd p; cd q; cd r; cd s; cd t; rm -rf build",
+    "expect": "ask"
+  },
+  {
+    "command": "cd sub; git -C $PWD reset --hard",
+    "expect": "ask",
+    "repo": "main"
+  },
+  {
+    "command": "cd /; cd a; cd b; cd c; cd d; cd e; cd f; cd g; cd h; cd i; cd j; cd k; cd l; cd m; cd n; cd o; cd p; cd q; rm -rf usr",
+    "expect": "deny"
+  },
+  {
+    "command": "cd $X && git reset --hard",
+    "expect": "ask",
+    "repo": "feature"
+  },
+  {
+    "command": "git reset --hard",
+    "expect": "allow",
+    "repo": "feature"
+  },
+  {
+    "command": "git stash drop; cat .env",
+    "expect": "deny"
+  },
+  {
+    "command": "git checkout -- . && git push --force origin main",
+    "expect": "deny"
+  },
+  {
+    "command": "cd d0; cd d1; cd d2; cd d3; cd d4; cd d5; cd d6; cd d7; cd d8; cd d9; cd d10; cd d11; cd d12; cd d13; cd d14; cd d15; cd d16; cd d17; cat .env",
+    "expect": "deny"
+  },
+  {
+    "command": "cd /; cd d0; cd d1; cd d2; cd d3; cd d4; cd d5; cd d6; cd d7; cd d8; cd d9; cd d10; cd d11; cd d12; cd d13; cd d14; cd d15; cd d16; cd d17; rm -rf usr",
+    "expect": "deny"
+  },
+  {
+    "command": "git -c core.pager=less show HEAD:.env",
+    "expect": "deny"
+  },
+  {
+    "command": "GIT_PAGER=cat git show HEAD:.env",
+    "expect": "deny"
+  },
+  {
+    "command": "cat $'\\x2eenv'",
+    "expect": "deny"
+  },
+  {
+    "command": "cat $'\\056env'",
+    "expect": "deny"
+  },
+  {
+    "command": "cat $'.e\\x6ev'",
+    "expect": "deny"
+  },
+  {
+    "command": "cat $'\\u002eenv'",
+    "expect": "deny"
+  },
+  {
+    "command": "if true; then cd /; fi; rm -rf usr",
+    "expect": "deny"
+  },
+  {
+    "command": "{ cd /; }; rm -rf usr",
+    "expect": "deny"
+  },
+  {
+    "command": "builtin cd / && rm -rf usr",
+    "expect": "deny"
+  },
+  {
+    "command": "cd ~root && rm -rf build",
+    "expect": "ask"
+  },
+  {
+    "command": "f=.env; (f=README.md); cat $f",
+    "expect": "deny"
+  },
+  {
+    "command": "f=.env; f=README.md | true; cat \"$f\"",
+    "expect": "deny"
+  },
+  {
+    "command": "f=README.md; f=CHANGELOG.md; cat $f",
+    "expect": "allow"
+  },
+  {
+    "command": "f=x0; f=x1; f=x2; f=x3; f=x4; f=x5; f=x6; f=x7; f=x8; f=x9; f=x10; f=x11; f=x12; f=x13; f=x14; f=x15; f=x16; f=.env; cat $f",
+    "expect": "deny"
+  },
+  {
+    "command": "d=/; (d=sub); cd $d && rm -rf usr",
+    "expect": "deny"
+  },
+  {
+    "command": "b=main; (b=feature); git push --force origin $b",
+    "expect": "deny"
+  },
+  {
+    "command": "f=.env; f=x0; f=x1; f=x2; f=x3; f=x4; f=x5; f=x6; f=x7; f=x8; f=x9; f=x10; f=x11; f=x12; f=x13; f=x14; f=x15; f=x16; cat $f",
+    "expect": "ask"
+  },
+  {
+    "command": "f=.env; f=x0; f=x1; f=x2; f=x3; f=x4; f=x5; f=x6; f=x7; f=x8; f=x9; f=x10; f=x11; f=x12; f=x13; f=x14; f=x15; f=x16; rm -rf build",
+    "expect": "ask"
+  },
+  {
+    "command": "a=--force; (a=-v); b=main; (b=feature); git push $a origin $b",
+    "expect": "deny",
+    "repo": "feature"
+  },
+  {
+    "command": "a=stash; (a=show); b=drop; (b=HEAD:.env); git $a $b",
+    "expect": "deny"
+  },
+  {
+    "command": "a=x; a=y; a=z; a=w; a=.; b=p; b=q; b=r; b=s; b=env; cat $a$b",
+    "expect": "ask"
   }
 ]

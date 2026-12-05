@@ -1,6 +1,6 @@
 {
   "name": "claude-code-bash-guard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A PreToolUse hook for Claude Code that blocks hard-to-undo Bash commands. Zero dependencies.",
   "license": "MIT",
   "scripts": { "test": "node tests/run.js" },
