@@ -964,5 +964,25 @@
   {
     "command": "a=x; a=y; a=z; a=w; a=.; b=p; b=q; b=r; b=s; b=env; cat $a$b",
     "expect": "ask"
+  },
+  {
+    "command": "cat .e{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}{a,b}",
+    "expect": "deny"
+  },
+  {
+    "command": "cat {x,.env}{,}{,}{,}{,}{,}{,}",
+    "expect": "deny"
+  },
+  {
+    "command": "cat src/{a,b}.ts",
+    "expect": "allow"
+  },
+  {
+    "command": "a=x; a=y; cat .env $a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a",
+    "expect": "deny"
+  },
+  {
+    "command": "a=x; a=y; echo $a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a$a",
+    "expect": "ask"
   }
 ]

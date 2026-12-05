@@ -12,7 +12,7 @@ A `PreToolUse` hook for [Claude Code](https://code.claude.com) that inspects eve
 - `git push --force` / `-f` / `--force-with-lease` / `+branch` to a protected branch (default `main`, `master`), and deleting a protected remote branch. A bare `git push --force`, and `HEAD`/`@` as the target (`git push -f origin HEAD`), are resolved to the branch you are currently on. `git push --mirror` and `git push --all --force` are also denied.
 - `chmod -R 777` (and `a+rwx`).
 - `curl ... | sh`, `wget ... | bash`, `bash <(curl ...)`, `bash -c "$(curl ...)"`, and piping a download into `python`/`node`/`perl`/`ruby`.
-- Printing secret files to the model: `cat`, `head`, `grep`, etc. on `.env*` (but not `.env.example`/`.sample`/`.template`), `id_rsa`-style keys, `*.pem`, `*.key`, `.netrc`, `.pgpass`. This includes quoted, `$'...'`-escaped, glob and brace forms (`$'\x2eenv'`, `.env*`, `.e?v`, `.{e,x}nv`), a variable assigned in the same command (`f=.env; cat $f`), input redirection (`< .env`, `$(<.env)`) and command substitution inside quotes (`"$(cat .env)"`).
+- Printing secret files to the model: `cat`, `head`, `grep`, etc. on `.env*` (but not `.env.example`/`.sample`/`.template`), `id_rsa`-style keys, `*.pem`, `*.key`, `.netrc`, `.pgpass`. This includes quoted, `$'...'`-escaped, glob and brace forms (`$'\x2eenv'`, `.env*`, `.e?v`, `.{e,x}nv`), a variable assigned in the same command (`f=.env; cat $f`), input redirection (`< .env`, `$(<.env)`) and command substitution inside quotes (`"$(cat .env)"`). A word with more than 64 brace combinations is treated as a secret read, because the hook will not expand it.
 - Git commands that print a secret file: `git show HEAD:.env`, `git show :.env`, `git cat-file -p`, `git diff --no-index /dev/null .env`, `git blame .env`, `git grep ... -- .env`, `git log -p -- .env`.
 - Destructive database commands through CLIs: `DROP DATABASE/SCHEMA`, `TRUNCATE` via `psql`/`mysql`/`sqlite3`/etc., `dropdb`, `prisma migrate reset`, `manage.py flush`, `rails db:drop`.
 - Shell writes to Claude Code's own configuration (`.claude/settings*.json`, `.claude/hooks`, `.claude/skills`, `.claude/agents`, `.mcp.json`), so the model cannot quietly remove this hook.
@@ -80,7 +80,7 @@ Optional: choose which branches count as protected in `.claude/kit.json`:
 node tests/run.js
 ```
 
-393 checks (237 command cases in `tests/fixtures/guard-bash.cases.json`, a check that every deny explains itself, behavior checks, and the hook loaded from a temporary `"type": "module"` project), no dependencies. It creates throwaway git repos under your temp directory and removes them afterwards.
+401 checks (242 command cases in `tests/fixtures/guard-bash.cases.json`, a check that every deny explains itself, behavior checks, and the hook loaded from a temporary `"type": "module"` project), no dependencies. It creates throwaway git repos under your temp directory and removes them afterwards.
 
 ## Limitations
 

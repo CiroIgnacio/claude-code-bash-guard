@@ -132,11 +132,10 @@ function expandVars(word, vars) {
   if (!m) return [word];
   const values = Object.prototype.hasOwnProperty.call(vars, m[1]) ? vars[m[1]] : [null];
   const out = [];
-  let truncated = false;
+  const tails = expandVars(word.slice(m.index + m[0].length), vars);
+  let truncated = Boolean(tails.truncated);
   for (const v of values) {
     const head = word.slice(0, m.index) + (v === null ? m[0].replace('$', '\u0000') : v);
-    const tails = expandVars(word.slice(m.index + m[0].length), vars);
-    truncated = truncated || Boolean(tails.truncated);
     for (const rest of tails) {
       if (out.length < MAX_VARIANTS) out.push(head + rest);
       else truncated = true;
@@ -182,16 +181,20 @@ function commandSubstitutions(command) {
   return out;
 }
 
+const BRACE_GROUP = /\{([^{}]*,[^{}]*)\}/;
+
 function expandBraces(word, limit = 64) {
-  const m = /\{([^{}]*,[^{}]*)\}/.exec(word);
-  if (!m) return [word];
-  const out = [];
-  for (const alt of m[1].split(',')) {
-    for (const w of expandBraces(word.slice(0, m.index) + alt + word.slice(m.index + m[0].length), limit)) {
-      if (out.length < limit) out.push(w);
-    }
+  let words = [word];
+  while (words.some((w) => BRACE_GROUP.test(w))) {
+    const next = words.flatMap((w) => {
+      const m = BRACE_GROUP.exec(w);
+      if (!m) return [w];
+      return m[1].split(',').map((alt) => w.slice(0, m.index) + alt + w.slice(m.index + m[0].length));
+    });
+    words = [...new Set(next)];
+    if (words.length > limit) return null;
   }
-  return out;
+  return words;
 }
 
 function isSecretName(base) {
@@ -223,7 +226,9 @@ function globMatchesSecret(base) {
 }
 
 function isSecretPath(arg) {
-  return expandBraces(arg).some((a) => {
+  const words = expandBraces(arg);
+  if (!words) return true;
+  return words.some((a) => {
     const base = path.basename(a);
     return isSecretName(base) || globMatchesSecret(base);
   });
